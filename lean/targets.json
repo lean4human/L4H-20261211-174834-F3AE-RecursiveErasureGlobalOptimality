@@ -24,6 +24,30 @@
           "value": "在非旋转 BTZ 中，对每个正整数间隙预算，从单间隙阈值开始按圆盘规则反复分割所得的擦除长度上确界，等于所有几何可擦除构型的擦除长度上确界。"
         }
       },
+      "review": {
+        "boundary_cases": "Coexisting minimizers satisfy the weak erasability comparison. One leaf needs no split. The continuum limit permits approaching degenerations through positive intervals, which is expressed using a supremum and an infimum.",
+        "correspondence": {
+          "conclusion": "For every such choice the unrestricted erased-length supremum equals the circumference minus the disk-rule retained-length infimum starting at the complement of the one-gap threshold.",
+          "correspondence": "Positive cyclic lists specify the annular geometry, a rotation represents each complementary cut order, and the inductive disk relation counts and sums its leaves. The abstract real extrema preserve the two optimization domains.",
+          "definitions": "Equation One Hundred Seventy-Five gives the annular objective and Equation Ninety-Three gives the recursive retained price. The Lean definitions implement the respective finite matching and split operations.",
+          "hypotheses": "The leading-order nonrotating model uses a positive circumference, a positive inverse temperature expressed through the inverse length parameter, and a positive finite gap budget.",
+          "reviewer": "site-review-L78cCs_2WKEKKuORI2QsgrL_zzmYDE3ORHnUmtiGpnA",
+          "scope": "The paper settles one and two gaps and poses the general finite-budget equality. The conjecture concerns extremal length in the continuum nonrotating geometry.",
+          "source_statement": "The source is Conjecture Four point Eight, Equation Ninety-Five, in How Black Holes Hide Information by Chakraborty, Kibe, Mukhopadhyay, and Pinochet, first arXiv version."
+        },
+        "dependencies": "The source definitions come from Section Three, Section Four, and Appendix A of the pinned paper. The Lean target imports Mathlib and states its matching and recursive costs directly.",
+        "domains": "Both physical parameters range over positive reals. The budget is a positive natural number. Cyclic profiles have one to the budget many positive erased and retained pairs. Recursive trees have exactly the prescribed positive number of leaves.",
+        "evidence": {
+          "audit_sha256": "5bd3a750022ccdd01cbb2a741562abc5a86ce4810a070c300f799195c137e200",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4daa3631f92932ca426978d1f5a8d128f4d4bfeb14b6c8b2ecb439b8a33050f6"
+        },
+        "nonvacuity": "The one-gap threshold profile is feasible for every positive budget. Positive parents admit splits with a short positive interior gap. Erased lengths are bounded above by the circumference and retained lengths are bounded below by zero.",
+        "preparer": "site-publication-7853bca5063e95565fe343836c939aaaa17bddd5",
+        "reviewer": "site-review-L78cCs_2WKEKKuORI2QsgrL_zzmYDE3ORHnUmtiGpnA",
+        "source_sha256": "b777c9c0663f14f322be2e626239825ac621341f0e990f1967cbca5cb22009b8",
+        "target_digest": "b7efe424f9a1829fafe8d88c27b58462a9a306363a2916f905e402fcbc27e7e4"
+      },
       "source": {
         "authors": [
           "Avik Chakraborty",
@@ -37,7 +61,7 @@
         "revision": "7853bca5063e95565fe343836c939aaaa17bddd5",
         "sha256": "b777c9c0663f14f322be2e626239825ac621341f0e990f1967cbca5cb22009b8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b7efe424f9a1829fafe8d88c27b58462a9a306363a2916f905e402fcbc27e7e4"
     }
   }
