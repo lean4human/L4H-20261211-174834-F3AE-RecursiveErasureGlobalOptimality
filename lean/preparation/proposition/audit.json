@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Section Four, subsection Four includes budgets one and two, settled in the original paper. The same universally quantified equality includes the open range starting at three.",
+      "clause": "finite-budget-equality",
+      "conclusion": "The equality compares the two extremal values. Its nontrivial upper bound is the assertion that the unrestricted supremum is at most the circumference minus the recursive retained infimum.",
+      "definitions": "The left side is the supremum over all erasable cyclic profiles within the budget. The recursive retained price on the right is evaluated at the complement of the one-gap threshold.",
+      "dependencies": "Equation Ninety-Five states the equality. Equation One Hundred Seventy-Five defines the left side and Equation Ninety-Three specifies the retained price.",
+      "hypotheses": "The frozen statement concerns the nonrotating leading-order continuum model. Positivity of the inverse length parameter is equivalent to positivity of the inverse temperature.",
+      "nonvacuity": "Positive circumferences and inverse temperatures exist, and for each positive budget the one-gap threshold profile belongs to the unrestricted domain. Short positive cuts give recursive trees with any prescribed positive count.",
+      "quantifiers": "The target universally quantifies over two real parameters and a natural number. The hypotheses select every positive circumference, every positive inverse length parameter, and every positive finite gap budget.",
+      "scope_and_credit": "Avik Chakraborty, Tanay Kibe, Ayan Mukhopadhyay, and Nicolas Pinochet state the conjecture. The later Trureturing note supplies the written proof for general finite budgets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At fixed resolution the paper imposes an endpoint cutoff. Appendix A removes this restriction in the continuum supremum while keeping every interval in each profile strictly positive.",
+      "clause": "normalized-interval-cost",
+      "conclusion": "The Lean interval cost retains the full dependence on inverse length, and the common normalization preserves all the comparisons.",
+      "definitions": "In Equation Seventy the two chiral temperatures coincide in the nonrotating model. Dividing by the common positive entropy factor and dropping the common endpoint offset leaves the logarithm of the hyperbolic sine of the scaled span.",
+      "dependencies": "The paper uses its leading nonrotating BTZ entropy, obtained from Equation Seventy at equal chiral inverse temperatures. Matching candidates at fixed endpoints have the same number of paired contributions.",
+      "hypotheses": "Positive inverse length and positive span give a positive hyperbolic sine, so the real logarithm is used in its physical range.",
+      "nonvacuity": "Each finite pairing of distinct ordered endpoints has positive spans. A split also uses positive child and gap lengths and their positive sum.",
+      "quantifiers": "The interval cost is evaluated at every positive real span arising from a cut ordered profile or a positive recursive split.",
+      "scope_and_credit": "This normalization is a change of units and offset in the model of Chakraborty and coauthors. It applies to the leading geometric cost in the source statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equation Fifty-Nine gives a strictly positive threshold below half the circumference. At that threshold the horizon-inclusive and horizon-excluding candidates coexist.",
+      "clause": "one-gap-threshold",
+      "conclusion": "The Lean expression computes the one-gap coexistence threshold of the source, and the frozen recursion starts at its complementary interval.",
+      "definitions": "Set the gap count to one in Equation Sixty-Eight and express inverse temperature through the inverse length. This gives the logarithm of two divided by one plus the negative exponential, divided by twice the inverse length.",
+      "dependencies": "Equations Fifty-Nine and Sixty-Eight give the threshold, and Equation Forty-Eight admits coexistence at the threshold.",
+      "hypotheses": "Positive circumference and inverse length put the exponential with negative exponent strictly between zero and one and make the threshold denominator positive.",
+      "nonvacuity": "The threshold gap and its complement both have positive length, so the cyclic singleton and the initial recursive parent lie in the stated domains.",
+      "quantifiers": "The explicit transition length is evaluated for each positive circumference and positive inverse length parameter.",
+      "scope_and_credit": "The one-gap transition is already in the original paper and supplies the starting point for the conjecture of Chakraborty and coauthors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton profile is permitted. Zero-length intervals are excluded at each finite stage, and sequences of positive lengths may approach a degeneracy in the supremum.",
+      "clause": "cyclic-profile-domain",
+      "conclusion": "The profile quantifier ranges over every alternating circular length pattern up to choice of starting interval and translation of the circle.",
+      "definitions": "Each pair lists an erased interval followed immediately by a retained interval, and the sum of the two components over the list is the circle circumference.",
+      "dependencies": "Equation Seventy-Four defines the budget range and Equation One Hundred Seventy-Five gives the explicit positivity and perimeter constraints.",
+      "hypotheses": "Both entries of every pair are strictly positive. These conditions encode the resolved finite profiles in the continuum limit.",
+      "nonvacuity": "The one-gap profile at the threshold has two positive complementary lengths summing to the circumference, and meets the domain for every positive budget.",
+      "quantifiers": "For a fixed positive budget the unrestricted optimization ranges over all lists of pairs with length at least one and at most the budget.",
+      "scope_and_credit": "Appendix A of the original paper supplies the unrestricted profile definition used to interpret the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty subrange has zero matching cost. The wrap from the last retained interval to the first erased gap is included even for a singleton profile.",
+      "clause": "complementary-cuts-and-matchings",
+      "conclusion": "The pair constructor chooses the partner of the first endpoint and combines matchings of the inside and outside ranges. This is the recursion giving the cost summed over all matched endpoint spans.",
+      "definitions": "A cut starts before a pair in the rotated list. Moving the cut within the same complementary interval translates the coordinates. The complement function pairs each retained interval with the next erased gap around the circle.",
+      "dependencies": "Appendix A, subsections Three and Four describe the horizon-excluding sector and justify minimizing over cuts. Equations One Hundred Seventy-Three and One Hundred Seventy-Four give the matching recursion and cut minimum.",
+      "hypotheses": "Strictly positive interval and complementary lengths give strictly ordered endpoints. Each nonempty suffix represents one cyclic start, including the first interval of the listed profile.",
+      "nonvacuity": "A nonempty profile admits a cut and the adjacent-pair matching. There are finitely many cut orders and noncrossing perfect matchings, so the real infimum of their costs is the attained minimum.",
+      "quantifiers": "For each of the erased union and the retained union, the cost ranges over each complementary cut order and every noncrossing perfect matching of its endpoints.",
+      "scope_and_credit": "These are the annular matching definitions from Chakraborty and coauthors. The optimization subsequently compares both horizon sectors using these costs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak inequality includes coexistence at equality. A sequence can approach a limiting length as one or more gaps tend to zero.",
+      "clause": "weak-erasability-and-supremum",
+      "conclusion": "The real supremum of the eligible erased lengths is exactly the left-hand optimization in the conjecture.",
+      "definitions": "The horizon cost is the inverse length parameter multiplied by the circumference. The optimized length is the sum of first coordinates in the profile.",
+      "dependencies": "Equation Forty-Eight and Equation One Hundred Seventy-Five specify the eligibility criterion and the objective. The entropy offset cancels separately between candidates with equal endpoint counts.",
+      "hypotheses": "The cost difference is the retained annular cost minus the erased annular cost. The Lean inequality places the horizon cost on the lesser-or-equal side.",
+      "nonvacuity": "The one-gap threshold profile is eligible at equality. All profile lengths are positive and sum to the circumference, so the set of erased lengths is bounded above.",
+      "quantifiers": "For each cyclic profile with at least one gap and within the budget, the weak comparison tests eligibility for inclusion in the erased-length supremum.",
+      "scope_and_credit": "The frozen unrestricted domain uses the source comparison for all profiles. The compression theorem is a later reduction inside the proof of the upper bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The leaf constructor retains a strictly positive parent with no additional erasures. Equality in the disk comparison is allowed, and a gap of zero length is excluded.",
+      "clause": "local-disk-rule",
+      "conclusion": "The recursive relation adds the two child leaf counts and adds the two child retained totals. Thus its constructors describe the allowed recursive constructions and their retained lengths.",
+      "definitions": "The parent length is the sum of both retained children and the removed gap. The threshold complement is the root length in the target.",
+      "dependencies": "Equation Ninety-Three optimizes over all splits of the leaf count and all triples satisfying Equation Eighty-Eight. Theorem Four point Seven gives recursive geometric feasibility from the threshold.",
+      "hypotheses": "The allowed rule compares parent-plus-gap cost with the sum of child costs using the weak lesser-or-equal direction. This agrees with the normalized Equation Eighty-Eight.",
+      "nonvacuity": "For any positive parent, fix a positive retained length on each side in the zero-gap limit. The logarithmic gap cost tends to negative infinity, giving allowed splits with sufficiently small positive gaps.",
+      "quantifiers": "Every internal vertex in a finite binary tree uses two positive retained children and one positive gap. The child trees can have different shapes, leaf counts, and retained lengths.",
+      "scope_and_credit": "The source authors define the disk-rule family. Appendix C explicitly allows asymmetric splits and studies its relationship to the unrestricted profiles.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The single-leaf construction retains its whole parent. The infimum formulation also covers any count at which the best value is only approached by a sequence of trees.",
+      "clause": "leaf-count-and-infimum",
+      "conclusion": "The recursive retained price is the infimum of leaf length sums. Subtracting that infimum from the circumference expresses the recursive erased-length supremum without requiring attainment.",
+      "definitions": "A full binary split tree with the prescribed leaf count has one fewer split than leaves. Adding the initial erased gap gives the prescribed total count of erased gaps.",
+      "dependencies": "The definition in Section Four, subsection Four, Equation Ninety-Three and Theorem Four point Seven give the base case, exact count and retained-length minimization.",
+      "hypotheses": "The initial retained length is positive because the one-gap threshold lies below half the circumference. All descendant parent lengths stay positive by the split conditions.",
+      "nonvacuity": "Repeated short positive splits give at least one tree for every positive leaf count. The sum of its positive leaf lengths is bounded below by zero.",
+      "quantifiers": "The exact positive leaf count is imposed on the inductive relation in the infimum. The unrestricted problem separately permits every positive number of gaps up to that count.",
+      "scope_and_credit": "The construction and its geometric feasibility belong to the original authors, and the later written proof compares this infimum with the unrestricted supremum for all finite budgets.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4daa3631f92932ca426978d1f5a8d128f4d4bfeb14b6c8b2ecb439b8a33050f6",
+  "repository": "lean4human/L4H-20261211-174834-F3AE-RecursiveErasureGlobalOptimality",
+  "reviewer_operation": "site-review-L78cCs_2WKEKKuORI2QsgrL_zzmYDE3ORHnUmtiGpnA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen admissible profile family covers all positive alternating circular profiles within the stated finite budget. Its matching, cut minimization, and weak horizon comparison follow the unrestricted domain in the paper. The recursive family starts at the one-gap threshold complement, uses every allowed positive disk split, and fixes the leaf count exactly. The equality of the two extremal values is the full geometric conclusion of Conjecture Four point Eight for all positive nonrotating parameters and finite positive budgets.",
+  "source_digest": "b777c9c0663f14f322be2e626239825ac621341f0e990f1967cbca5cb22009b8",
+  "target_id": "proposition"
+}
