@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-174834-F3AE-RecursiveErasureGlobalOptimality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For nonrotating BTZ and every positive finite gap budget $m$, prove\n$$E_{\\leq m}^{\\max}=C-\\mathcal{P}_{m}(C-L_{1}).$$\nHere $E_{\\leq m}^{\\max}$ is the supremum of the total length erased by any geometrically erasable union of one to $m$ intervals on the boundary circle of circumference $C$. Starting with the complement of a single erased gap of length $L_1$, the one-gap threshold, $\\mathcal P_m(C-L_1)$ is the infimum of the total length of exactly $m$ retained intervals obtained by allowed recursive splits.",
+          "title": "Global optimality of recursive erasure in nonrotating BTZ",
+          "value": "A single threshold gap and successive disk-rule splits give the supremum of erased length among all geometrically erasable arrangements at every positive finite gap budget in nonrotating BTZ."
+        },
+        "zh": {
+          "statement": "在非旋转 BTZ 中，证明对每个正整数间隙预算 $m$ 都有\n$$E_{\\leq m}^{\\max}=C-\\mathcal{P}_{m}(C-L_{1}).$$\n其中 $E_{\\leq m}^{\\max}$ 是周长为 $C$ 的边界圆上，由一个至 $m$ 个区间组成的任意几何可擦除集合的总擦除长度上确界。先擦除一个长度等于单间隙阈值 $L_1$ 的间隙，再从其补区间反复作允许的分割。$\\mathcal P_m(C-L_1)$ 是恰好留下 $m$ 个保留区间时的总保留长度下确界。",
+          "title": "非旋转 BTZ 中递归擦除的全局最优性",
+          "value": "在非旋转 BTZ 中，对每个正整数间隙预算，从单间隙阈值开始按圆盘规则反复分割所得的擦除长度上确界，等于所有几何可擦除构型的擦除长度上确界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Avik Chakraborty",
+          "Tanay Kibe",
+          "Ayan Mukhopadhyay",
+          "Nicolas Pinochet"
+        ],
+        "locator": "Section Four dot Four, Conjecture Four dot Eight, Equation Ninety-Five. The unrestricted and recursive costs are specified in Appendix A, subsection Four, and Section Four dot Four.",
+        "path": "README.md",
+        "prior_credit": "The paper proves the recursive construction is feasible and establishes global optimality for one and two gaps. The Trureturing Library and request number nineteen eighty-four give the written proof for all finite gap budgets.",
+        "revision": "7853bca5063e95565fe343836c939aaaa17bddd5",
+        "sha256": "b777c9c0663f14f322be2e626239825ac621341f0e990f1967cbca5cb22009b8"
+      },
+      "state": "preparing",
+      "target_digest": "b7efe424f9a1829fafe8d88c27b58462a9a306363a2916f905e402fcbc27e7e4"
+    }
+  }
 }
