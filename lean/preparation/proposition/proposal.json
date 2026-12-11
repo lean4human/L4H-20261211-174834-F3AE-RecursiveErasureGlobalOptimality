@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For nonrotating BTZ and every positive finite gap budget $m$, prove\n$$E_{\\leq m}^{\\max}=C-\\mathcal{P}_{m}(C-L_{1}).$$\nHere $E_{\\leq m}^{\\max}$ is the supremum of the total length erased by any geometrically erasable union of one to $m$ intervals on the boundary circle of circumference $C$. Starting with the complement of a single erased gap of length $L_1$, the one-gap threshold, $\\mathcal P_m(C-L_1)$ is the infimum of the total length of exactly $m$ retained intervals obtained by allowed recursive splits.",
+      "id": "finite-budget-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (C μ : ℝ) (m : ℕ), 0 < C → 0 < μ → 1 ≤ m →\n    BTZErasure.unrestrictedErasure C μ m =\n      C - BTZErasure.recursiveRetainedPrice μ m (C - BTZErasure.oneGapThreshold C μ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the leading-order continuum annular entropy model. The cutoff is removed so that every finite configuration of positive intervals is resolved. Let $C>0$ and $\\mu=\\pi/\\beta>0$, where $\\beta$ is the inverse temperature. After removing the common positive entropy factor and the common endpoint constant, the interval and horizon costs and the one-gap threshold are\n$$s_\\mu(t)=\\log\\sinh(\\mu t),\\qquad H=\\mu C,\\qquad L_1=\\frac{1}{2\\mu}\\log\\!\\left(\\frac{2}{1+e^{-2\\mu C}}\\right).$$",
+      "id": "normalized-interval-cost",
+      "lean_fragment": "noncomputable def BTZErasure.intervalCost (μ length : ℝ) : ℝ :=\n  Real.log (Real.sinh (μ * length))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "After removing the common positive entropy factor and the common endpoint constant, the interval and horizon costs and the one-gap threshold are\n$$s_\\mu(t)=\\log\\sinh(\\mu t),\\qquad H=\\mu C,\\qquad L_1=\\frac{1}{2\\mu}\\log\\!\\left(\\frac{2}{1+e^{-2\\mu C}}\\right).$$",
+      "id": "one-gap-threshold",
+      "lean_fragment": "noncomputable def BTZErasure.oneGapThreshold (C μ : ℝ) : ℝ :=\n  Real.log (2 / (1 + Real.exp (-(2 * μ * C)))) / (2 * μ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In a cyclic erased and retained profile with $1\\leq n\\leq m$, all gap lengths $g_i$ and retained lengths $a_i$ are positive, and $\\sum_i(g_i+a_i)=C$. Let $G$ be the erased union and $A$ its complement.",
+      "id": "cyclic-profile-domain",
+      "lean_fragment": "    ∃ profile : List (ℝ × ℝ),\n      1 ≤ profile.length ∧ profile.length ≤ m ∧\n      (∀ lengths ∈ profile, 0 < lengths.1 ∧ 0 < lengths.2) ∧\n      (profile.map (fun lengths => lengths.1 + lengths.2)).sum = C ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $Z=G$ or $Z=A$, let $F_Z$ be the minimum, over cuts in the complement of $Z$ and noncrossing perfect matchings of the resulting ordered endpoints, of the sum of $s_\\mu(y-x)$ for all endpoint pairs $x<y$.",
+      "id": "complementary-cuts-and-matchings",
+      "lean_fragment": "noncomputable def BTZErasure.endpoints : ℝ → List (ℝ × ℝ) → List ℝ\n  | _, [] => []\n  | start, (interval, following) :: rest =>\n      start :: (start + interval) ::\n        BTZErasure.endpoints (start + interval + following) rest\n\n/-- Costs of noncrossing matchings of the ordered endpoints of a cut circle. -/\ninductive BTZErasure.MatchingCost (μ : ℝ) : List ℝ → ℝ → Prop where\n  | empty : BTZErasure.MatchingCost μ [] 0\n  | pair {x y insideCost outsideCost : ℝ} {inside outside : List ℝ} :\n      BTZErasure.MatchingCost μ inside insideCost →\n      BTZErasure.MatchingCost μ outside outsideCost →\n      BTZErasure.MatchingCost μ (x :: (inside ++ (y :: outside)))\n        (BTZErasure.intervalCost μ (y - x) + insideCost + outsideCost)\n\n/-- Horizon-excluding cost over all cuts in complementary intervals. -/\nnoncomputable def BTZErasure.annularCost (μ : ℝ) (profile : List (ℝ × ℝ)) : ℝ :=\n  sInf { cost : ℝ |\n    ∃ left right : List (ℝ × ℝ),\n      profile = left ++ right ∧ right ≠ [] ∧\n      BTZErasure.MatchingCost μ (BTZErasure.endpoints 0 (right ++ left)) cost }\n\n/-- Starting in each retained interval places the next erased interval after it. -/\ndef BTZErasure.complement (profile : List (ℝ × ℝ)) : List (ℝ × ℝ) :=\n  match profile with\n  | [] => []\n  | first :: rest =>\n      List.zip (profile.map Prod.snd) ((rest ++ [first]).map Prod.fst)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Geometric erasability is the weak comparison $F_A-F_G\\geq H$, including coexisting minimizing surfaces. The unrestricted supremum optimizes $\\sum_i g_i$ over all such profiles.",
+      "id": "weak-erasability-and-supremum",
+      "lean_fragment": "noncomputable def BTZErasure.unrestrictedErasure (C μ : ℝ) (m : ℕ) : ℝ :=\n  sSup { erased : ℝ |\n    ∃ profile : List (ℝ × ℝ),\n      1 ≤ profile.length ∧ profile.length ≤ m ∧\n      (∀ lengths ∈ profile, 0 < lengths.1 ∧ 0 < lengths.2) ∧\n      (profile.map (fun lengths => lengths.1 + lengths.2)).sum = C ∧\n      μ * C ≤ BTZErasure.annularCost μ (BTZErasure.complement profile) -\n        BTZErasure.annularCost μ profile ∧\n      erased = (profile.map Prod.fst).sum }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The starting retained interval has length $C-L_1$. A disk-rule split of a parent of length $\\ell$ removes an interior gap $x$ and leaves two children of lengths $u$ and $v$, with\n$$u,x,v>0,\\qquad u+x+v=\\ell,\\qquad s_\\mu(\\ell)+s_\\mu(x)\\leq s_\\mu(u)+s_\\mu(v).$$",
+      "id": "local-disk-rule",
+      "lean_fragment": "inductive BTZErasure.RecursiveRetained (μ : ℝ) : ℕ → ℝ → ℝ → Prop where\n  | leaf {length : ℝ} :\n      0 < length → BTZErasure.RecursiveRetained μ 1 length length\n  | split {k n : ℕ} {u x v leftTotal rightTotal : ℝ} :\n      0 < u → 0 < x → 0 < v →\n      BTZErasure.intervalCost μ (u + x + v) + BTZErasure.intervalCost μ x ≤\n        BTZErasure.intervalCost μ u + BTZErasure.intervalCost μ v →\n      BTZErasure.RecursiveRetained μ k u leftTotal →\n      BTZErasure.RecursiveRetained μ n v rightTotal →\n      BTZErasure.RecursiveRetained μ (k + n) (u + x + v) (leftTotal + rightTotal)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A construction with $m$ leaves has $m-1$ such splits and $m$ erased gaps on the circle including the initial gap. For $m=1$, $\\mathcal P_1(\\ell)=\\ell$. The two extremal values are taken as a supremum and an infimum.",
+      "id": "leaf-count-and-infimum",
+      "lean_fragment": "inductive BTZErasure.RecursiveRetained (μ : ℝ) : ℕ → ℝ → ℝ → Prop where\n  | leaf {length : ℝ} :\n      0 < length → BTZErasure.RecursiveRetained μ 1 length length\n  | split {k n : ℕ} {u x v leftTotal rightTotal : ℝ} :\n      0 < u → 0 < x → 0 < v →\n      BTZErasure.intervalCost μ (u + x + v) + BTZErasure.intervalCost μ x ≤\n        BTZErasure.intervalCost μ u + BTZErasure.intervalCost μ v →\n      BTZErasure.RecursiveRetained μ k u leftTotal →\n      BTZErasure.RecursiveRetained μ n v rightTotal →\n      BTZErasure.RecursiveRetained μ (k + n) (u + x + v) (leftTotal + rightTotal)\n\n/-- The infimum total retained length after disk-rule splits into m leaves. -/\nnoncomputable def BTZErasure.recursiveRetainedPrice (μ : ℝ) (m : ℕ) (length : ℝ) : ℝ :=\n  sInf { retained : ℝ | BTZErasure.RecursiveRetained μ m length retained }",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7853bca5063e95565fe343836c939aaaa17bddd5",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement compares the greatest achievable erased length in the sense of a supremum with the circumference minus the infimum of retained lengths produced by the disk rule. It makes the annular matching costs and coexistence condition explicit.",
+      "credit": "Avik Chakraborty, Tanay Kibe, Ayan Mukhopadhyay, and Nicolas Pinochet proposed the conjecture and established recursive feasibility and the one-gap and two-gap cases. The Trureturing Library and its formalization request provide the later written proof for every positive finite budget.",
+      "motivation": "The allowed recursive cuts give feasible erasures. The conjecture asks whether arbitrary arrangements of the same finite gap budget can erase a larger total length.",
+      "statement": "For nonrotating BTZ and every positive finite gap budget $m$, prove\n$$E_{\\leq m}^{\\max}=C-\\mathcal{P}_{m}(C-L_{1}).$$\nHere $E_{\\leq m}^{\\max}$ is the supremum of the total length erased by any geometrically erasable union of one to $m$ intervals on the boundary circle of circumference $C$. Starting with the complement of a single erased gap of length $L_1$, the one-gap threshold, $\\mathcal P_m(C-L_1)$ is the infimum of the total length of exactly $m$ retained intervals obtained by allowed recursive splits.",
+      "title": "Global optimality of recursive erasure in nonrotating BTZ"
+    },
+    "zh": {
+      "contribution": "形式化命题比较任意几何可擦除构型的总擦除长度上确界，与圆周长减去圆盘规则下总保留长度下确界所得的值。命题明确给出环带配对代价及极小曲面并存的条件。",
+      "credit": "Avik Chakraborty、Tanay Kibe、Ayan Mukhopadhyay 和 Nicolas Pinochet 提出猜想，证明递归构造可行，并解决一个和两个间隙的情形。Trureturing 文献库及其形式化请求收录了后来覆盖每个正整数间隙预算的书面证明。",
+      "motivation": "按圆盘规则逐次分割可以得到几何可擦除的构型。原猜想问，在同一有限间隙预算内，任意排列能否擦除更长的总长度。",
+      "statement": "在非旋转 BTZ 中，证明对每个正整数间隙预算 $m$ 都有\n$$E_{\\leq m}^{\\max}=C-\\mathcal{P}_{m}(C-L_{1}).$$\n其中 $E_{\\leq m}^{\\max}$ 是周长为 $C$ 的边界圆上，由一个至 $m$ 个区间组成的任意几何可擦除集合的总擦除长度上确界。先擦除一个长度等于单间隙阈值 $L_1$ 的间隙，再从其补区间反复作允许的分割。$\\mathcal P_m(C-L_1)$ 是恰好留下 $m$ 个保留区间时的总保留长度下确界。",
+      "title": "非旋转 BTZ 中递归擦除的全局最优性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-174834-F3AE-RecursiveErasureGlobalOptimality",
+  "review_scope": {
+    "boundary_cases": "Coexisting minimizers satisfy the weak erasability comparison. One leaf needs no split. The continuum limit permits approaching degenerations through positive intervals, which is expressed using a supremum and an infimum.",
+    "correspondence": {
+      "conclusion": "For every such choice the unrestricted erased-length supremum equals the circumference minus the disk-rule retained-length infimum starting at the complement of the one-gap threshold.",
+      "correspondence": "Positive cyclic lists specify the annular geometry, a rotation represents each complementary cut order, and the inductive disk relation counts and sums its leaves. The abstract real extrema preserve the two optimization domains.",
+      "definitions": "Equation One Hundred Seventy-Five gives the annular objective and Equation Ninety-Three gives the recursive retained price. The Lean definitions implement the respective finite matching and split operations.",
+      "hypotheses": "The leading-order nonrotating model uses a positive circumference, a positive inverse temperature expressed through the inverse length parameter, and a positive finite gap budget.",
+      "reviewer": "site-review-L78cCs_2WKEKKuORI2QsgrL_zzmYDE3ORHnUmtiGpnA",
+      "scope": "The paper settles one and two gaps and poses the general finite-budget equality. The conjecture concerns extremal length in the continuum nonrotating geometry.",
+      "source_statement": "The source is Conjecture Four point Eight, Equation Ninety-Five, in How Black Holes Hide Information by Chakraborty, Kibe, Mukhopadhyay, and Pinochet, first arXiv version."
+    },
+    "dependencies": "The source definitions come from Section Three, Section Four, and Appendix A of the pinned paper. The Lean target imports Mathlib and states its matching and recursive costs directly.",
+    "domains": "Both physical parameters range over positive reals. The budget is a positive natural number. Cyclic profiles have one to the budget many positive erased and retained pairs. Recursive trees have exactly the prescribed positive number of leaves.",
+    "nonvacuity": "The one-gap threshold profile is feasible for every positive budget. Positive parents admit splits with a short positive interior gap. Erased lengths are bounded above by the circumference and retained lengths are bounded below by zero.",
+    "preparer": "site-publication-7853bca5063e95565fe343836c939aaaa17bddd5",
+    "reviewer": "site-review-L78cCs_2WKEKKuORI2QsgrL_zzmYDE3ORHnUmtiGpnA",
+    "source_sha256": "b777c9c0663f14f322be2e626239825ac621341f0e990f1967cbca5cb22009b8",
+    "target_digest": "b7efe424f9a1829fafe8d88c27b58462a9a306363a2916f905e402fcbc27e7e4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Avik Chakraborty",
+      "Tanay Kibe",
+      "Ayan Mukhopadhyay",
+      "Nicolas Pinochet"
+    ],
+    "locator": "Section Four dot Four, Conjecture Four dot Eight, Equation Ninety-Five. The unrestricted and recursive costs are specified in Appendix A, subsection Four, and Section Four dot Four.",
+    "path": "README.md",
+    "prior_credit": "The paper proves the recursive construction is feasible and establishes global optimality for one and two gaps. The Trureturing Library and request number nineteen eighty-four give the written proof for all finite gap budgets.",
+    "revision": "7853bca5063e95565fe343836c939aaaa17bddd5",
+    "sha256": "b777c9c0663f14f322be2e626239825ac621341f0e990f1967cbca5cb22009b8"
+  },
+  "source_digest": "b777c9c0663f14f322be2e626239825ac621341f0e990f1967cbca5cb22009b8",
+  "sources": {
+    "README.md": {
+      "sha256": "b777c9c0663f14f322be2e626239825ac621341f0e990f1967cbca5cb22009b8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Geodesic cost after removing the common entropy factor and endpoint offset. -/\nnoncomputable def BTZErasure.intervalCost (μ length : ℝ) : ℝ :=\n  Real.log (Real.sinh (μ * length))\n\n/-- The nonrotating one-gap threshold with inverse length parameter μ. -/\nnoncomputable def BTZErasure.oneGapThreshold (C μ : ℝ) : ℝ :=\n  Real.log (2 / (1 + Real.exp (-(2 * μ * C)))) / (2 * μ)\n\n/-- Each pair lists an interval and the complementary interval that follows it. -/\nnoncomputable def BTZErasure.endpoints : ℝ → List (ℝ × ℝ) → List ℝ\n  | _, [] => []\n  | start, (interval, following) :: rest =>\n      start :: (start + interval) ::\n        BTZErasure.endpoints (start + interval + following) rest\n\n/-- Costs of noncrossing matchings of the ordered endpoints of a cut circle. -/\ninductive BTZErasure.MatchingCost (μ : ℝ) : List ℝ → ℝ → Prop where\n  | empty : BTZErasure.MatchingCost μ [] 0\n  | pair {x y insideCost outsideCost : ℝ} {inside outside : List ℝ} :\n      BTZErasure.MatchingCost μ inside insideCost →\n      BTZErasure.MatchingCost μ outside outsideCost →\n      BTZErasure.MatchingCost μ (x :: (inside ++ (y :: outside)))\n        (BTZErasure.intervalCost μ (y - x) + insideCost + outsideCost)\n\n/-- Horizon-excluding cost over all cuts in complementary intervals. -/\nnoncomputable def BTZErasure.annularCost (μ : ℝ) (profile : List (ℝ × ℝ)) : ℝ :=\n  sInf { cost : ℝ |\n    ∃ left right : List (ℝ × ℝ),\n      profile = left ++ right ∧ right ≠ [] ∧\n      BTZErasure.MatchingCost μ (BTZErasure.endpoints 0 (right ++ left)) cost }\n\n/-- Starting in each retained interval places the next erased interval after it. -/\ndef BTZErasure.complement (profile : List (ℝ × ℝ)) : List (ℝ × ℝ) :=\n  match profile with\n  | [] => []\n  | first :: rest =>\n      List.zip (profile.map Prod.snd) ((rest ++ [first]).map Prod.fst)\n\n/-- The unrestricted continuum erasure supremum of Equation One Hundred Seventy-Five. -/\nnoncomputable def BTZErasure.unrestrictedErasure (C μ : ℝ) (m : ℕ) : ℝ :=\n  sSup { erased : ℝ |\n    ∃ profile : List (ℝ × ℝ),\n      1 ≤ profile.length ∧ profile.length ≤ m ∧\n      (∀ lengths ∈ profile, 0 < lengths.1 ∧ 0 < lengths.2) ∧\n      (profile.map (fun lengths => lengths.1 + lengths.2)).sum = C ∧\n      μ * C ≤ BTZErasure.annularCost μ (BTZErasure.complement profile) -\n        BTZErasure.annularCost μ profile ∧\n      erased = (profile.map Prod.fst).sum }\n\n/-- A sequence of disk-rule splits with a prescribed leaf count and retained length. -/\ninductive BTZErasure.RecursiveRetained (μ : ℝ) : ℕ → ℝ → ℝ → Prop where\n  | leaf {length : ℝ} :\n      0 < length → BTZErasure.RecursiveRetained μ 1 length length\n  | split {k n : ℕ} {u x v leftTotal rightTotal : ℝ} :\n      0 < u → 0 < x → 0 < v →\n      BTZErasure.intervalCost μ (u + x + v) + BTZErasure.intervalCost μ x ≤\n        BTZErasure.intervalCost μ u + BTZErasure.intervalCost μ v →\n      BTZErasure.RecursiveRetained μ k u leftTotal →\n      BTZErasure.RecursiveRetained μ n v rightTotal →\n      BTZErasure.RecursiveRetained μ (k + n) (u + x + v) (leftTotal + rightTotal)\n\n/-- The infimum total retained length after disk-rule splits into m leaves. -/\nnoncomputable def BTZErasure.recursiveRetainedPrice (μ : ℝ) (m : ℕ) (length : ℝ) : ℝ :=\n  sInf { retained : ℝ | BTZErasure.RecursiveRetained μ m length retained }\n\n/-- Chakraborty, Kibe, Mukhopadhyay and Pinochet, Conjecture Four dot Eight. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (C μ : ℝ) (m : ℕ), 0 < C → 0 < μ → 1 ≤ m →\n    BTZErasure.unrestrictedErasure C μ m =\n      C - BTZErasure.recursiveRetainedPrice μ m (C - BTZErasure.oneGapThreshold C μ)\n",
+    "state": "preparing",
+    "target_digest": "b7efe424f9a1829fafe8d88c27b58462a9a306363a2916f905e402fcbc27e7e4"
+  },
+  "target_id": "proposition"
+}
